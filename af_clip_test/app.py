@@ -913,7 +913,9 @@ class MainWindow(QtWidgets.QMainWindow):
         self._compact_tabs = QtWidgets.QTabWidget()
         self._compact_tabs.setAccessibleName("Compact workspace view selector")
         self._compact_tabs.hide()
-        layout.addWidget(self._build_telemetry_strip())
+        strip = self._build_telemetry_strip()
+        layout.addWidget(strip)
+        strip.setMinimumHeight(strip.sizeHint().height())
         layout.addWidget(self._compact_tabs, stretch=1)
         layout.addWidget(splitter, stretch=1)
 
