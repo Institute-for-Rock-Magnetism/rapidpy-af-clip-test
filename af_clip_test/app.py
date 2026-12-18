@@ -41,6 +41,7 @@ from rapidpy_common.glass import (  # noqa: E402
     style_glass_plot,
 )
 from rapidpy_common.dense_plot import DensePlot, WAVEFORM_HINT, waveform_curve  # noqa: E402
+from rapidpy_common.layout_store import allow_maximize  # noqa: E402
 from rapidpy_common.ui import (  # noqa: E402
     apply_window_bounds_guard,
     load_app_icon,
@@ -748,7 +749,7 @@ class MainWindow(QtWidgets.QMainWindow):
         area = screen.availableGeometry()
         width, height = max(1, min(1680, int(area.width() * .92))), max(1, min(940, int(area.height() * .90)))
         self.setMinimumSize(min(800, width), min(620, height))
-        self.setMaximumSize(area.width(), area.height())  # may grow to the work area
+        allow_maximize(self)  # a maximum size would remove the Maximize button
         self.resize(width, height)
         frame = self.frameGeometry()
         self.move(max(area.left(), min(frame.left(), area.right() - frame.width() + 1)),
